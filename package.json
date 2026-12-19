@@ -1,0 +1,30 @@
+{
+  "name": "dsh-model-hierarchy",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "在原生模型菜单内按来源选择模型。",
+  "author": "FearlessSong (https://github.com/FearlessSong)",
+  "keywords": ["dsh", "dsh-plugin", "deepseek", "model", "model-selector", "cordis"],
+  "homepage": "https://github.com/FearlessSong/dsh-model-hierarchy#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FearlessSong/dsh-model-hierarchy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FearlessSong/dsh-model-hierarchy/issues"
+  },
+  "engines": { "dsh": "^0.3.0-rc.4" },
+  "exports": {
+    ".": "./index.js", "./client": "./client.js", "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json", "./package.json": "./package.json"
+  },
+  "files": ["index.js", "client.js", "icon.svg", "locale/*.json", "cordis.patch.yml", "README.md", "docs/DETAIL.md", "docs/preview.gif", "LICENSE"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web", "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-slots", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-model-selection"]
+    }
+  }
+}
